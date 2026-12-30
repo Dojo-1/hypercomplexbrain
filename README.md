@@ -1,4 +1,6 @@
 <div align="center">
+  <img src="docs/experience/aion.svg" alt="AION — The Geometry of Becoming" width="100%" />
+  <p><a href="docs/experience/index.html">Cinematic overture source</a> · Download and open in a WebGL-enabled browser (internet required for Three.js).</p>
   <h1>HypercomplexBrain</h1>
   <p><strong>AION-Ω<sup>Q</sup> · QΣ</strong></p>
   <p><strong>What survives when the representation changes?</strong></p>
