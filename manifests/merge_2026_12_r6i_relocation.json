@@ -1,0 +1,56 @@
+{
+ "schema": "hypercomplexbrain.merge_relocation.v1",
+ "id": "merge-2026-12-r6i-relocation",
+ "subject": [
+  "manifests/qsigma_r6i_coherent_dilation_preregistration.json",
+  "manifests/hb0_active_tendril_preregistration.json"
+ ],
+ "branch": "codex/hb0-active-tendril",
+ "branch_tip": "9a8ed6531e688e0726d743040be17f238708ba40",
+ "why": "codex/hb0-active-tendril and the default branch each created src/aionq/coherent_dilation.py independently, and the branch rewrote src/aionq/holevo_sandwich.py (PGM validation and support cutoff). The default branch's copies of coherent_dilation.py, holevo_sandwich.py and tests/test_coherent_dilation.py are sha256-pinned by the R6l preregistration, the R6k equal-resource preregistration and the Part B input freeze (a C_pre path). A plain merge would have replaced holevo_sandwich.py with no conflict reported. The pinned bytes are kept; the branch's versions are kept under new names.",
+ "relocations": [
+  {
+   "branch_path": "src/aionq/coherent_dilation.py",
+   "branch_blob_sha256": "sha256:3bc3dac33e17c1058cb3403e7fd9dcfce9e136a9beb71cdddae81ea10960f068",
+   "merged_path": "src/aionq/coherent_dilation_r6i.py",
+   "merged_sha256": "sha256:eb1be566f0ec2164725b778976a5d92ec463306ec066f5ae31c80846dc238df2",
+   "only_change": "its own import of the sibling module renamed with it"
+  },
+  {
+   "branch_path": "tests/test_coherent_dilation.py",
+   "branch_blob_sha256": "sha256:7f77002ab4396aa501df2237f1c7f19629297d840baf94f71719cb4c7d21b759",
+   "merged_path": "tests/test_coherent_dilation_r6i.py",
+   "merged_sha256": "sha256:3dcdad5db4431fe3b08cdff59742bbd36ff39f2767c2f29fd923872e627ce450",
+   "only_change": "its own import of the sibling module renamed with it"
+  },
+  {
+   "branch_path": "src/aionq/holevo_sandwich.py",
+   "branch_blob_sha256": "sha256:16461bb08208c95827b67ddec6267a7de8eb0db95f5b2164f7b476651a38ad67",
+   "merged_path": "src/aionq/holevo_sandwich_guarded.py",
+   "merged_sha256": "sha256:16461bb08208c95827b67ddec6267a7de8eb0db95f5b2164f7b476651a38ad67",
+   "only_change": "none: byte-identical to the branch"
+  },
+  {
+   "branch_path": "tests/test_holevo_sandwich.py",
+   "branch_blob_sha256": "sha256:3194ea57ef167253fa0b9b67341ede7ead4dc4acc8ff8544109f5ac1816d48bf",
+   "merged_path": "tests/test_holevo_sandwich_guarded.py",
+   "merged_sha256": "sha256:4a5378616f233cd9965707e2456fc1aa117ffb9ff61053b226f6489ab926dc58",
+   "only_change": "its own import of the sibling module renamed with it"
+  }
+ ],
+ "runner_change": "experiments/run_coherent_dilation.py imports aionq.coherent_dilation_r6i and, if re-run, digests the relocated paths. Its committed envelope records the original paths and verifies against the branch commit that produced it, which this merge makes reachable.",
+ "frozen_manifests_not_edited": "the R6i preregistration's files_expected_to_change still names src/aionq/coherent_dilation.py and tests/test_coherent_dilation.py. Under this merge those names refer to the default branch's modules; the R6i files are at the merged_path entries above. This record is the reading key.",
+ "kernel": "src/aionq/hb0/kernel.py conflicted in four hunks, each two independent additions (the default branch's immutable universal-base contract and coverage review; the branch's tendril transaction report, mode and ledger). Resolved as their union; neither side's lines removed.",
+ "verification": {
+  "method": "each runner re-executed in a detached worktree of the merge commit (PYTHONPATH pointed at its src) and of the unmerged branch tip, in the same Linux x86_64 container; results compared with aionq.semantic_reproduction.compare_results",
+  "r6i_merged_vs_branch_tip": "bitwise identical: worst 0.0, 0 discrete, 0 identity mismatches",
+  "r6i_committed_vs_rerun": "14,883 scientific leaves, none beyond 1e-10, worst 6.79e-11; 36 source_matrix_digest identity mismatches (libm last-bit, recorded elsewhere in this repo); 2 discrete: rows[2] and rows[3] posthoc_sign_quotiented_half_grid.coherent_dilation.numerically_valid True on the producing platform (Windows AMD64, Python 3.13.14, NumPy 2.4.5), False here. The unmerged branch tip gives the same two flips here, so they are the platform's, not this merge's. They sit in a post-hoc block; the run's verdict RESCUE_FOR_THIS_MAP is unchanged.",
+  "hb0_tendril_merged_vs_branch_tip": "bitwise identical: worst 0.0, 0 discrete, 0 identity",
+  "hb0_tendril_committed_vs_rerun": "worst 4.44e-16, 0 beyond 1e-10, 0 discrete, 0 identity",
+  "pinned_bytes": "src/aionq/coherent_dilation.py, src/aionq/holevo_sandwich.py, tests/test_coherent_dilation.py, tests/test_holevo_sandwich.py byte-identical to the default branch before this merge",
+  "artifacts": "no committed artifact rewritten; both envelopes verify (33/33 with the corpus catalog)"
+ },
+ "typed_remainders": [
+  "[R]_r6i_guard_platform: two post-hoc numerically_valid guards in R6i depend on the platform; noted, not resolved here"
+ ]
+}
