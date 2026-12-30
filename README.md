@@ -1,8 +1,7 @@
 <div align="center">
   <img src="docs/experience/aion.svg" alt="AION — The Geometry of Becoming" width="100%" />
-  <p><a href="docs/experience/index.html">Cinematic overture source</a> · Download and open in a WebGL-enabled browser (internet required for Three.js).</p>
   <h1>HypercomplexBrain</h1>
-  <p><strong>AION-Ω<sup>Q</sup> · QΣ</strong></p>
+  <p><a href="docs/experience/index.html"><strong>Explore the cinematic overture · Three.js source</strong></a></p>
   <p><strong>What survives when the representation changes?</strong></p>
   <p><em>A research workshop for geometry, quantum information, artificial intelligence, and the things that do not fit neatly into one representation.</em></p>
   <p><strong>Research conception and direction:</strong> <a href="https://github.com/jesusvilela">Jesús Vilela Jato</a> · <a href="https://github.com/Dojo-1">Dojo-1</a></p>
@@ -12,17 +11,6 @@
 > **A laboratory, not a finished artificial brain.** Here, “brain”, “identity”, “memory” and “recognition” describe mathematical and software models. They do not establish consciousness, human-like cognition, AGI, biological fidelity, quantum hardware use, or quantum advantage.
 
 <div align="center">
-
-```text
-                         Ω
-                    ╭────┴────╮
-               ╭────┤  AION   ├────╮
-             ◇─┤ W₁ ╰────┬────╯ W₂ ├─◇
-               ╰──╮   ╱  │  ╲   ╭──╯
-                  W₁₁    QΣ    W₂₁
-                    ╲    │    ╱
-                     ╰──[R]──╯
-```
 
 **Many worlds. Moving frames. Recognition without erasure.**
 
@@ -35,29 +23,20 @@
 The research ambition is not merely to embed cognition in a larger vector space, but to investigate an ecology of local geometries whose frames, relations and descriptions may themselves evolve. Nested cosmos, hypercomplex moving moving frames, sheaf-like gluing and adiabatic holoportation belong to this architectural horizon (S/H), not to a claim that the full system has been implemented or validated.
 
 ```mermaid
-flowchart TB
-    subgraph C["Ω · Polycosmic research horizon"]
-      direction TB
-      subgraph A["Cosmos α"]
-        W1(("Worldlet α")) --- F1["Local frame"]
-        W1 --- N1(("Nested Worldlet"))
-      end
-      subgraph B["Cosmos β"]
-        W2(("Worldlet β")) --- F2["Local frame"]
-        W2 --- N2(("Nested Worldlet"))
-      end
-      F1 <-->|"Declared Tendril"| F2
-      N1 -.-> G{"Compatibility / gluing"}
-      N2 -.-> G
-    end
-    G --> E["Preserved observables"]
-    G --> R["Typed remainder"]
+flowchart LR
+    A(("Cosmos α")) <-->|Tendril| B(("Cosmos β"))
+    A --- W1("Nested Worldlets")
+    B --- W2("Nested Worldlets")
+    A --> G{"Gluing"}
+    B --> G
+    G --> E["Preserved"]
+    G --> R["Remainder"]
     classDef world fill:#243b64,color:#fff,stroke:#83b9ff
-    classDef frame fill:#49356b,color:#fff,stroke:#c9a5ff
+    classDef nested fill:#49356b,color:#fff,stroke:#c9a5ff
     classDef evidence fill:#174d46,color:#fff,stroke:#71d9b8
     classDef remainder fill:#713d38,color:#fff,stroke:#ffb09c
-    class W1,W2,N1,N2 world
-    class F1,F2 frame
+    class A,B world
+    class W1,W2 nested
     class E evidence
     class R remainder
 ```
