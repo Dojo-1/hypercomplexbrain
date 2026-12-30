@@ -9,6 +9,60 @@
 
 > **A laboratory, not a finished artificial brain.** Here, “brain”, “identity”, “memory” and “recognition” describe mathematical and software models. They do not establish consciousness, human-like cognition, AGI, biological fidelity, quantum hardware use, or quantum advantage.
 
+<div align="center">
+
+```text
+                         Ω
+                    ╭────┴────╮
+               ╭────┤  AION   ├────╮
+             ◇─┤ W₁ ╰────┬────╯ W₂ ├─◇
+               ╰──╮   ╱  │  ╲   ╭──╯
+                  W₁₁    QΣ    W₂₁
+                    ╲    │    ╱
+                     ╰──[R]──╯
+```
+
+**Many worlds. Moving frames. Recognition without erasure.**
+
+*The representation is not the represented.*
+
+</div>
+
+## The polycosmic horizon
+
+The research ambition is not merely to embed cognition in a larger vector space, but to investigate an ecology of local geometries whose frames, relations and descriptions may themselves evolve. Nested cosmos, hypercomplex moving moving frames, sheaf-like gluing and adiabatic holoportation belong to this architectural horizon (S/H), not to a claim that the full system has been implemented or validated.
+
+```mermaid
+flowchart TB
+    subgraph C["Ω · Polycosmic research horizon"]
+      direction TB
+      subgraph A["Cosmos α"]
+        W1(("Worldlet α")) --- F1["Local frame"]
+        W1 --- N1(("Nested Worldlet"))
+      end
+      subgraph B["Cosmos β"]
+        W2(("Worldlet β")) --- F2["Local frame"]
+        W2 --- N2(("Nested Worldlet"))
+      end
+      F1 <-->|"Declared Tendril"| F2
+      N1 -.-> G{"Compatibility / gluing"}
+      N2 -.-> G
+    end
+    G --> E["Preserved observables"]
+    G --> R["Typed remainder"]
+    classDef world fill:#243b64,color:#fff,stroke:#83b9ff
+    classDef frame fill:#49356b,color:#fff,stroke:#c9a5ff
+    classDef evidence fill:#174d46,color:#fff,stroke:#71d9b8
+    classDef remainder fill:#713d38,color:#fff,stroke:#ffb09c
+    class W1,W2,N1,N2 world
+    class F1,F2 frame
+    class E evidence
+    class R remainder
+```
+
+*Conceptual map, not an implementation dependency graph.* A Worldlet carries a local description; a Tendril relates descriptions. The research question is whether such relations can compose without silently erasing distinctions. Moving moving frames additionally ask how the rules for changing frames may themselves evolve. Adiabatic holoportation is a proposed controlled transport regime, whose mathematical and physical conditions must be specified separately.
+
+
 ## Begin with a question
 
 Suppose two investigators are looking at the same world. One sees distances, another sees probabilities; one keeps a history, another remembers only the present. Can they speak to each other without forcing either world into the other's coordinates?
