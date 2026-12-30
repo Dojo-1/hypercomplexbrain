@@ -1,0 +1,11 @@
+{
+  "id": "HB0-LT1", "status": "S/H calibration",
+  "parent": "hb0_polycosmic_architecture.json",
+  "worldlets": 32, "topology": "reference ring",
+  "fibers": ["H", "O"], "periods": [1,2,4],
+  "seeds": [0,1,2], "history_ticks": 4,
+  "intervention": "opposite source impulses then transplant frames only",
+  "controls": ["uncoupled","reset"], "modes": ["live","uncoupled","reset"],
+  "observables": ["per-world coordinate L2 gaps", "[R]_transport"],
+  "threshold": 1e-12, "advantage_claim": false
+}
