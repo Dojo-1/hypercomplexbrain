@@ -39,3 +39,12 @@ def test_practical_author_and_license_notices_exist():
 
     assert "independent" in readme.lower()
     assert "quantum advantage" in readme.lower()
+
+
+def test_package_metadata_names_the_same_license():
+    import pytest
+    tomllib = pytest.importorskip("tomllib")         # 3.11+; the package allows 3.10
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    assert project["license"] == {"text": "CC-BY-4.0"}
+    assert 'license: "CC-BY-4.0"' in citation

@@ -31,16 +31,16 @@ jobs:
           build: true
           use-mathlib-cache: true
 
-      - name: Inspect exported proof axioms and refuse admits
+      - name: Inspect exported proof axioms and refuse anything non-standard
         working-directory: formal
         shell: bash
+        # Allowlist, not denylist: every native theorem must be in ProofAudit,
+        # each reported once, using only propext, Classical.choice and
+        # Quot.sound. A declared axiom or Lean.trustCompiler passed the old grep.
         run: |
           set -euo pipefail
           lake env lean ProofAudit.lean 2>&1 | tee "$RUNNER_TEMP/aion-lean-axioms.log"
-          if grep -E '(sorryAx|Lean\.ofReduceBool)' "$RUNNER_TEMP/aion-lean-axioms.log"; then
-            echo "::error::Native Lean proof depends on an admitted or opaque shortcut."
-            exit 1
-          fi
+          python3 check_proof_audit.py "$RUNNER_TEMP/aion-lean-axioms.log"
 
       - name: Verify no vendored Lean file entered the native imports
         shell: bash

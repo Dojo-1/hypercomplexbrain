@@ -1,8 +1,10 @@
 import AionFormal
 
 /-!
-CI prints the kernel dependency list of each exported proof. The CI workflow
-refuses `sorryAx`; reviewers must also inspect any unexpected axioms.
+CI prints the kernel dependency list of each exported proof, and
+`check_proof_audit.py` refuses any axiom other than `propext`,
+`Classical.choice` and `Quot.sound`, any name reported other than once, and
+any native theorem missing from this list. Add every new theorem here.
 This file is NOT a replacement for a successful Lake build or semantic review.
 -/
 

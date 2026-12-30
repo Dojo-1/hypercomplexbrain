@@ -741,3 +741,45 @@ def test_the_unrun_round_check_can_actually_fail(tmp_path):
     assert set(result["unrun_rounds"]) == {"QSIGMA-R1Q"}
     assert not result["clean"]
     assert {row["round"] for row in result["offenders"]} == {"QSigma-R1q"}
+
+
+def test_a_shallow_clone_is_unknown_not_violated(tmp_path):
+    """A fresh clone at depth 81 reported six violations, all at its graft.
+
+    Every file older than a shallow cut appears to be ADDED at the graft
+    commit, manifest and implementation together -- which the rule reads as
+    simultaneous, a violation. Missing history is neither order nor disorder.
+    """
+    origin = tmp_path / "origin"
+    origin.mkdir()
+    run = _git_repo(origin)
+    (origin / "manifests").mkdir()
+    (origin / "manifests" / "early_preregistration.json").write_text(json.dumps({
+        "schema": "hypercomplexbrain.preregistration.v1",
+        "committed_before_any_implementation": True,
+        "files_expected_to_change": ["impl.py"],
+    }), encoding="utf-8")
+    run("git", "add", "manifests")
+    run("git", "commit", "-qm", "manifest first")
+    (origin / "impl.py").write_text("x = 1\n", encoding="utf-8")
+    run("git", "add", "impl.py")
+    run("git", "commit", "-qm", "implementation second")
+    (origin / "later.txt").write_text("later\n", encoding="utf-8")
+    run("git", "add", "later.txt")
+    run("git", "commit", "-qm", "unrelated later commit")
+
+    full = preregistration_ordering(origin)
+    assert full["history_complete"] is True
+    assert full["rows"][0]["ordering_status"] == "holds"
+    assert full["all_checkable_hold"] is True
+
+    shallow = tmp_path / "shallow"
+    subprocess.run(["git", "clone", "-q", "--depth", "1",
+                    origin.resolve().as_uri(), str(shallow)],
+                   check=True, capture_output=True, text=True)
+    r = preregistration_ordering(shallow)
+    assert r["history_complete"] is False
+    assert r["rows"][0]["ordering_status"] == "unknown_shallow_history"
+    assert r["ordering_violated"] == 0
+    assert r["ordering_unknown_shallow_history"] == 1
+    assert r["all_checkable_hold"] is None, "neither held nor violated"

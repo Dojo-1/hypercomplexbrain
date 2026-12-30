@@ -18,7 +18,16 @@ never edited, because it is a C_pre path. R6O is reported: Part B
 **REPRODUCED** on all six CI pairs (ubuntu/windows/macos-arm64 x py3.11/3.12),
 run 36978480921, worst difference 1.94e-15 against 1e-10; record in
 `artifacts/r6o_part_b_reproduction/reproduction.json`. The `part-b-reproduction`
-CI job re-runs it on every push. The next round must be preregistered before its implementation
+CI job re-runs it on every pull request and every push to the default branch
+(since PR #11, pushes to other branches run no CI, so a green job needs a PR or
+a merge). The repository is now `Dojo-1/hypercomplexbrain`; the old name
+redirects. The native Lean layer lives in `formal/` and is gated by
+`.github/workflows/lean.yml`: every theorem a native module declares must be
+listed in `formal/ProofAudit.lean`, and `formal/check_proof_audit.py` refuses
+any axiom beyond `propext`, `Classical.choice` and `Quot.sound`. `formal/leanmath/`
+is unverified historical material and must not be imported. In a fresh clone,
+run `git fetch --unshallow` before trusting `self_audit.preregistration_ordering`;
+on a shallow clone it now reports `None`, not a verdict. The next round must be preregistered before its implementation
 commit, and its frozen criterion exercised with `aionq.criterion.exercise`
 before it runs -- see below.
 

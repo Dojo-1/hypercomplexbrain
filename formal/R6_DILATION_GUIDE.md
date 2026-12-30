@@ -68,7 +68,8 @@ The depth-zero control is \(K_0=I\). These statements are exact for the
 
 1. Read [R6Compact](R6Compact.lean), then [R6Dilation](R6Dilation.lean).
 2. Confirm the named theorems are included in [ProofAudit](ProofAudit.lean).
-3. Read the compiled CI axiom report. No \`sorryAx\` may be present.
+3. Read the compiled CI axiom report. Only `propext`, `Classical.choice`
+   and `Quot.sound` may appear; `formal/check_proof_audit.py` enforces it.
 4. Compare the encoding convention against the [original numerical
    study](../docs/QUANTUM_SUBSTRATE_COST.md); investigate discrepancies rather
    than silently adjusting either one.

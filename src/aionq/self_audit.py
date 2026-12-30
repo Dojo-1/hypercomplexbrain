@@ -1707,6 +1707,30 @@ CORRECTIONS = (
         "tests/test_verify_envelopes.py::test_live_corpus_catalogs_every_committed_envelope",
         True,
     ),
+    Correction(
+        "Lean-gate",
+        "the native Lean proof gate refused only `sorryAx` and "
+        "`Lean.ofReduceBool` in the `#print axioms` output and passed every other "
+        "name, so a declared `axiom` or `Lean.trustCompiler` would have been "
+        "green; and nothing required a new theorem to be listed in ProofAudit, "
+        "so an unlisted theorem was never axiom-checked at all. No such case "
+        "exists: all 140 theorems were listed and used only propext, "
+        "Classical.choice and Quot.sound. The gate is now an allowlist with a "
+        "completeness check, run in CI and in pytest",
+        "tests/test_lean_proof_audit.py::test_a_declared_axiom_is_refused_although_the_old_grep_passed_it",
+        True,
+    ),
+    Correction(
+        "self-audit",
+        "preregistration_ordering read a shallow clone's graft commit as the "
+        "commit that ADDED every older file, so a manifest and its implementation "
+        "appeared simultaneous and six preregistrations scored 'violated' in a "
+        "fresh agent clone at depth 81. The suite stayed green because every "
+        "ordering test builds its own repository. Missing history is now "
+        "reported as unknown and all_checkable_hold as None",
+        "tests/test_self_audit.py::test_a_shallow_clone_is_unknown_not_violated",
+        True,
+    ),
 )
 
 
@@ -2117,6 +2141,14 @@ def preregistration_ordering(root=None) -> dict:
     cannot be contradicted by anything.
     """
     root = Path(root) if root is not None else repo_root()
+    # A shallow clone cuts history at a graft commit, and every file older than
+    # the cut appears to have been ADDED there -- manifest and implementation
+    # alike. That reads as "created in the manifest's own commit", a violation,
+    # when it is only missing history: a fresh agent clone at depth 81 reported
+    # six such violations, all at its graft. Missing history is not evidence of
+    # disorder, and it is not evidence of order either.
+    shallow = _git(root, "rev-parse", "--is-shallow-repository")
+    history_complete = not (shallow is not None and shallow.stdout.strip() == "true")
     checkable: list = []
     unbound: list = []
     schemaless: list = []
@@ -2185,7 +2217,7 @@ def preregistration_ordering(root=None) -> dict:
         # has not failed, it has not been tested. Conflating that with a
         # violation was the defect this three-state rule was written to remove.
         if same or (flag and earlier and not later):
-            status = "violated"
+            status = "violated" if history_complete else "unknown_shallow_history"
         elif later:
             status = "holds"
         else:
@@ -2204,17 +2236,23 @@ def preregistration_ordering(root=None) -> dict:
     holds = sum(1 for c in checkable if c["ordering_status"] == "holds")
     pending = sum(1 for c in checkable if c["ordering_status"] == "pending")
     violated = sum(1 for c in checkable if c["ordering_status"] == "violated")
+    unknown = sum(1 for c in checkable
+                  if c["ordering_status"] == "unknown_shallow_history")
     return {
         "preregistrations": len(checkable) + len(unbound),
         "checkable": len(checkable),
         "ordering_holds": holds,
         "ordering_pending": pending,
         "ordering_violated": violated,
+        "ordering_unknown_shallow_history": unknown,
+        "history_complete": history_complete,
         "unbound_flag_only": len(unbound),
         "schemaless_by_filename_only": len(schemaless),
         # The claim is that NOTHING is violated. A pending preregistration has
         # not failed; it has not yet been tested.
-        "all_checkable_hold": violated == 0 and bool(checkable),
+        # On a shallow clone the answer is None: neither held nor violated.
+        "all_checkable_hold": (violated == 0 and bool(checkable))
+                              if history_complete and unknown == 0 else None,
         "rows": checkable,
         "unbound": unbound,
         "schemaless": schemaless,
