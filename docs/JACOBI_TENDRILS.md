@@ -48,3 +48,5 @@ This is an elementary derivation for this fixed observer convention. No novelty 
 Run `python -m aionq.hb0.jacobi` and `python -m unittest discover -s tests -p test_jacobi.py`. The [integer probe](../src/aionq/hb0/jacobi.py) enumerates small shells. The [tests](../tests/test_jacobi.py) also compare both predicted images with the existing floating-point frame action on all 12,288 histories.
 
 This constructs a memory discriminator. A pair of quaternion registers can reproduce both blocks exactly. The example alone establishes neither octonion necessity nor a learned advantage.
+
+[Round II · Which internal probes recover a journey?](JACOBI_PATHS.md)
